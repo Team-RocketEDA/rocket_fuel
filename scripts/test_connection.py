@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Complete one minimal request with the configured provider/model.
+"""Complete one minimal request with a configured provider/model, as a manual diagnostic.
 
-The IDE's Settings uses this for native OpenCode providers: rather than inventing
-an HTTP client per vendor, it starts the pinned OpenCode runtime on a throwaway
-project and asks it to answer "pong" with the selected model. OpenAI-compatible
-endpoints are tested directly with their Chat Completions API. The key is read
-from the environment or credentials file and is never printed.
+The app does not call this: saving a provider in Settings stores it and lets the
+first real OpenCode turn check the key, model and protocol. This script remains
+for a person debugging a provider from a terminal. OpenAI-compatible endpoints
+are called directly; native providers go through the pinned OpenCode runtime.
+The key is read from the environment or credentials file and is never printed.
+
+It sends a real (small) request, so a paid provider may bill for it.
 
 Output: one JSON object: {ok, category, message, status?}
 Usage: python3 -I test_connection.py --provider openai --model gpt-5.1 --type native
